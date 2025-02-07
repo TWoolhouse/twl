@@ -296,7 +296,7 @@ def build_confs(opts: Iterable[Option]) -> Iterator[str]:
         marker = f"/* {name:{'='}^74} */"
         conf.insert(0, marker)
         conf.append(marker)
-        yield "\n".join(conf)
+        yield "\n".join(i.strip() for i in conf)
 
 
 def build(path: Path):
