@@ -38,7 +38,20 @@ __tw_coro_reg_save PROC
 	mov [rax+56], r14
 	mov [rax+64], r13
 	mov [rax+72], r12
-	; TODO: Floating point registers
+
+	; TODO: ymm0?
+	; Feature testing AVX.
+	movdqa [rax+80],  xmm6
+	movdqa [rax+96],  xmm7
+	movdqa [rax+112], xmm8
+	movdqa [rax+128], xmm9
+	movdqa [rax+144], xmm10
+	movdqa [rax+160], xmm11
+	movdqa [rax+192], xmm12
+	movdqa [rax+208], xmm13
+	movdqa [rax+224], xmm14
+	movdqa [rax+240], xmm15
+
 	ret
 
 __tw_coro_reg_save ENDP
@@ -56,7 +69,16 @@ __tw_coro_reg_load PROC
 	mov r13, [rax+64]
 	mov r12, [rax+72]
 
-	; TODO: Floating point registers
+	movdqa xmm6,  [rax+80]
+	movdqa xmm7,  [rax+96]
+	movdqa xmm8,  [rax+112]
+	movdqa xmm9,  [rax+128]
+	movdqa xmm10, [rax+144]
+	movdqa xmm11, [rax+160]
+	movdqa xmm12, [rax+192]
+	movdqa xmm13, [rax+208]
+	movdqa xmm14, [rax+224]
+	movdqa xmm15, [rax+240]
 	ret
 
 __tw_coro_reg_load ENDP

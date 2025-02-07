@@ -3,6 +3,11 @@
 
 /*** Scheduler ***/
 
+// FIXME: Global, urgh.
+// TODO: Thread-local?
+// I don't want to pass the scheduler around as it makes coroutines contagious to use?
+// Thread local as only a single scheduler can really be active but what about nested schedulers.
+// Should that even be a thing? I like the idea of multiple schedulers but is there a use case? Probs not.
 tw_coro_scheduler* ___tw_coro_scheduler_global;
 
 tw_coro_scheduler* __tw_coro_scheduler_global(void) {

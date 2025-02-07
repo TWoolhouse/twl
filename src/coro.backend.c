@@ -3,6 +3,7 @@
 
 #if TW_TC_COMPILER == TW_TC_COMPILER_MSVC
 #include "mm.horizon.h"
+#include <intrin.h>
 
 typedef struct {
 	uint64_t rsp;
@@ -15,11 +16,22 @@ typedef struct {
 	uint64_t r14;
 	uint64_t r13;
 	uint64_t r12;
+
+	__m128 xmm6;
+	__m128 xmm7;
+	__m128 xmm8;
+	__m128 xmm9;
+	__m128 xmm10;
+	__m128 xmm11;
+	__m128 xmm12;
+	__m128 xmm13;
+	__m128 xmm14;
+	__m128 xmm15;
 } __tw_coro_reg;
 
 struct __tw_coro_backend {
-	void* stack_base;
 	__tw_coro_reg registers;
+	void* stack_base;
 };
 
 const size_t __tw_coro_size(void) {

@@ -9,7 +9,7 @@ typedef struct {
 	tw_coro_id id;
 } tw_coro;
 
-typedef void* (*tw_coro_fn)(void*);
+typedef void (*tw_coro_fn)(void*);
 void tw_coro_yield(void);
 tw_coro tw_coro_schedule(tw_coro_fn fn, void* arg);
 
