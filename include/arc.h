@@ -7,8 +7,8 @@
 typedef atomic_size_t _tw_arc_count;
 tw_static_assert(sizeof(_tw_arc_count) == sizeof(tw_rc_count), "_tw_arc_count and tw_rc_count must be the same size");
 
-/* Reference Count
- * Note: Not thread safe, see `tw_arc` */
+/* Atomic Reference Count
+ * Note: thread safe version of `tw_rc` */
 typedef struct {
 	_tw_arc_count references;
 #ifdef TW_RC_CONF_NAME
@@ -53,5 +53,6 @@ tw_rc_try tw_arc_try_dec_and_die(tw_arc* arc, const tw_rc_count when) tw_fatr_no
 
 tw_rc_count _tw_arc_inc(tw_arc* arc, const tw_loc loc);
 tw_rc_count _tw_arc_dec(tw_arc* arc, const tw_loc loc);
+tw_rc_count _tw_arc_get(const tw_arc* const arc);
 
 #endif /* _TW_ARC_H_ */

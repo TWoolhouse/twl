@@ -12,42 +12,42 @@ typedef struct tw_idllist_node {
 #define tw_idllist_fmt_spec "[%p <- %p -> %p]"
 #define tw_idllist_fmt_args(node) (node)->prev, (node), (node)->next
 
-static void tw_idllist_init(tw_idllist_node* node) {
+static inline void tw_idllist_init(tw_idllist_node* node) {
 	node->next = node;
 	node->prev = node;
 }
 
-static void tw_idllist_add_before(tw_idllist_node* list, tw_idllist_node* node) {
+static inline void tw_idllist_add_before(tw_idllist_node* list, tw_idllist_node* node) {
 	node->next = list;
 	node->prev = list->prev;
 	list->prev->next = node;
 	list->prev = node;
 }
-static void tw_idllist_add_after(tw_idllist_node* list, tw_idllist_node* node) {
+static inline void tw_idllist_add_after(tw_idllist_node* list, tw_idllist_node* node) {
 	node->next = list->next;
 	node->prev = list;
 	list->next->prev = node;
 	list->next = node;
 }
 
-static void tw_idllist_add_head(tw_idllist_node* list, tw_idllist_node* node) {
+static inline void tw_idllist_add_head(tw_idllist_node* list, tw_idllist_node* node) {
 	tw_idllist_add_before(list, node);
 }
-static void tw_idllist_add_tail(tw_idllist_node* list, tw_idllist_node* node) {
+static inline void tw_idllist_add_tail(tw_idllist_node* list, tw_idllist_node* node) {
 	tw_idllist_add_after(list, node);
 }
 
-static void tw_idllist_pop(tw_idllist_node* node) {
+static inline void tw_idllist_pop(tw_idllist_node* node) {
 	node->prev->next = node->next;
 	node->next->prev = node->prev;
 }
 
-static void tw_idllist_del(tw_idllist_node* node) {
+static inline void tw_idllist_del(tw_idllist_node* node) {
 	tw_idllist_pop(node);
 	tw_idllist_init(node);
 }
 
-static void tw_idllist_join_before(tw_idllist_node* list, tw_idllist_node* other) {
+static inline void tw_idllist_join_before(tw_idllist_node* list, tw_idllist_node* other) {
 	tw_idllist_node* tmp = list->prev;
 	list->prev->next = other;
 	other->prev->next = list;
@@ -55,20 +55,20 @@ static void tw_idllist_join_before(tw_idllist_node* list, tw_idllist_node* other
 	other->prev = tmp;
 }
 
-static void tw_idllist_join_after(tw_idllist_node* list, tw_idllist_node* other) {
+static inline void tw_idllist_join_after(tw_idllist_node* list, tw_idllist_node* other) {
 	list->next->prev = other->prev;
 	other->prev->next = list->next;
 	list->next = other;
 	other->prev = list;
 }
-static void tw_idllist_join_head(tw_idllist_node* list, tw_idllist_node* other) {
+static inline void tw_idllist_join_head(tw_idllist_node* list, tw_idllist_node* other) {
 	tw_idllist_join_after(list, other);
 }
-static void tw_idllist_join_tail(tw_idllist_node* list, tw_idllist_node* other) {
+static inline void tw_idllist_join_tail(tw_idllist_node* list, tw_idllist_node* other) {
 	tw_idllist_join_before(list, other);
 }
 
-static void tw_idllist_split(tw_idllist_node* list, tw_idllist_node* other) {
+static inline void tw_idllist_split(tw_idllist_node* list, tw_idllist_node* other) {
 	tw_idllist_node* tmp;
 
 	tmp = list->prev;

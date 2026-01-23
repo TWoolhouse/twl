@@ -3,10 +3,10 @@
 
 #include "twdef.h"
 
-static void tw_llist_terminate(void** node) {
+static inline void tw_llist_terminate(void** node) {
 	*node = NULL;
 }
-static void tw_llist_init(void** node) {
+static inline void tw_llist_init(void** node) {
 	tw_llist_terminate(node);
 }
 

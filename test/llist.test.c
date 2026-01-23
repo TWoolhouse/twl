@@ -41,7 +41,7 @@ TW_UT_CASE(llist, what) {
 	return tw_err_ok;
 }
 
-static void llist_test_c(void) {
+void llist_test_c(void) {
 	tw_ut_test tests[] = {
 		llist_what,
 	};

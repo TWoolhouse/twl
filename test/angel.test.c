@@ -109,7 +109,7 @@ TW_UT_CASE(angel, test) {
 
 	tw_angel_query_del(ctx, query, tw_location);
 
-	tw_angel_ctx_fini(ctx);
+	tw_angel_ctx_del(ctx);
 
 	return tw_err_ok;
 }

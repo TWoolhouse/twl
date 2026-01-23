@@ -94,7 +94,7 @@ TW_UT_CASE(idllist, join) {
 	return tw_err_ok;
 }
 
-static void idllist_test_c(void) {
+void idllist_test_c(void) {
 	tw_ut_test tests[] = {
 		idllist_init, idllist_add_before, idllist_add_after, idllist_split, idllist_join,
 	};

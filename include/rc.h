@@ -81,6 +81,7 @@ tw_rc_try tw_rc_try_dec_and_die(tw_rc* rc, const tw_rc_count when) tw_fatr_nodsi
 #define _tw_rc_fmtargs_name(rc)
 #endif
 
+tw_rc_count _tw_rc_get(const tw_rc* const rc);
 tw_rc_count _tw_rc_inc(tw_rc* rc, const tw_loc loc);
 tw_rc_count _tw_rc_dec(tw_rc* rc, const tw_loc loc);
 

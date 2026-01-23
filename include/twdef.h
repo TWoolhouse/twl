@@ -6,6 +6,7 @@
 #include <stddef.h>
 #include <stdio.h>
 #include <stdarg.h>
+#include <stdalign.h>
 
 #define tw_expr(...) \
 	do {             \
@@ -32,29 +33,41 @@
 #define tw_sizeof_member(type, member) sizeof(((type*) 0)->member)
 
 #define tw_def(config) config##__on
+
 #ifndef __INTELLISENSE__
+#define _TW_TYPEOF
+#else
+#undef _TW_TYPEOF
+#endif /* __INTELLISENSE__ */
+
+#ifdef _TW_TYPEOF
 #define tw_typeof(x) __typeof__(x)
 #else
 #define tw_typeof(x)
-#endif /* __INTELLISENSE__ */
+#endif /* _TW_TYPEOF */
 
 /* TODO: Add attrs if C23 else platform specific */
 /* Ensure the return value is consumed */
 #define tw_fatr_nodsicard
+/* Declare the return value is never null */
 #define tw_fatr_nonnull
 /* Returns a unique pointer that no other existing pointer aliases */
 #define tw_fatr_alloc
+/* Function does not return */
 #define tw_fatr_noreturn
 
 #define tw_likely(condition) (condition)
 #define tw_unlikely(condition) (condition)
 
 #define tw_cast(type, obj) ((type) (obj))
-#ifndef __INTELLISENSE__
+#ifdef _TW_TYPEOF
 #define tw_cast_typeof(into, obj) tw_cast(tw_typeof(into), obj)
 #else
 #define tw_cast_typeof(into, obj) (obj)
-#endif /* __INTELLISENSE__ */
+#endif /* _TW_TYPEOF */
+
+#define tw_max(a, b) ((a) > (b) ? (a) : (b))
+#define tw_min(a, b) ((a) < (b) ? (a) : (b))
 
 #define tw_static_assert(cond, msg) static_assert(cond, msg)
 

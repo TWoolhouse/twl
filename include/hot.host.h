@@ -58,16 +58,16 @@ tw_err tw_hot_api_bind(tw_hot_lib* lib, tw_hot_api_generic api, const tw_hot_api
 		__VA_ARGS__                     \
 		tw_dummy_member;                \
 	} name_;                            \
-	tw_err name_##_bind(tw_hot_lib* lib, name_* api, const tw_loc loc)
+	static tw_err name_##_bind(tw_hot_lib* lib, name_* api, const tw_loc loc)
 
-#define TW_HOT_X_API_REGISTRY(flags_, ret_, name_, ...)                     \
-	tw_static_assert(sizeof(ret_(*)(__VA_ARGS__)) == sizeof(tw_hot_lib_fn), \
-					 "'" #name_ "' cannot be stored as a tw_hot_lib_fn");   \
+#define TW_HOT_X_API_REGISTRY(flags_, ret_, name_, ...)                      \
+	tw_static_assert(sizeof(ret_ (*)(__VA_ARGS__)) == sizeof(tw_hot_lib_fn), \
+					 "'" #name_ "' cannot be stored as a tw_hot_lib_fn");    \
 	ret_ (*name_)(__VA_ARGS__);
 
 #define TW_HOT_API_LUT(api_, name_, ...)                                                              \
 	static const tw_hot_api_lut name_[] = { tw_expand(__VA_ARGS__) };                                 \
-	tw_err api_##_bind(tw_hot_lib* lib, api_* api, const tw_loc loc) {                                \
+	static tw_err api_##_bind(tw_hot_lib* lib, api_* api, const tw_loc loc) {                         \
 		return tw_hot_api_bind(lib, tw_cast(tw_hot_api_generic, api), name_, tw_arr_len(name_), loc); \
 	}
 

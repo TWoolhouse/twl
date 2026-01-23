@@ -6,7 +6,7 @@
 	tw_assert_at(loc, cond, tw_hashtable_fmt_spec " " fmt, tw_hashtable_fmt_args(hashtable), ##__VA_ARGS__)
 
 static tw_hashtable_bucket** _tw_hashtable_bucket_addr(tw_hashtable* table, tw_hashtable_key key) {
-	tw_hashtable_hash hash = table->hash_fn(key);
+	tw_hashtable_hash hash = table->hash_fn(key, table->priv);
 	return &table->buckets[hash % table->capacity];
 }
 
@@ -67,7 +67,7 @@ tw_hashtable_it tw_hashtable_it_new(tw_hashtable* table) {
 	tw_arc_inc(&table->rc_it);
 #endif /* TW_HASHTABLE_CONF_IT_SAFETY */
 
-	return (tw_hashtable_it){
+	return (tw_hashtable_it) {
 		._.table = table,
 		._.bucket = NULL,
 		._.hole = table->buckets,
@@ -129,7 +129,7 @@ void tw_hashtable_clear(tw_hashtable* table, tw_hashtable_fn_free destructor, co
 tw_hashtable_entry* tw_hashtable_entry_get(tw_hashtable* table, tw_hashtable_key key) {
 	tw_hashtable_bucket** hole = _tw_hashtable_bucket_addr(table, key);
 	tw_llist_iter(*hole, tw_hashtable_bucket, bucket, next, {
-		if (table->comp_fn(bucket->entry.key, key)) {
+		if (table->comp_fn(bucket->entry.key, key, table->priv)) {
 			return &bucket->entry;
 		}
 	});
@@ -154,10 +154,20 @@ err_return_:
 	return NULL;
 }
 
+tw_hashtable_entry* tw_hashtable_entry_get_set(tw_hashtable* table, tw_hashtable_key key, tw_hashtable_value value) {
+	tw_hashtable_bucket** hole = _tw_hashtable_bucket_addr(table, key);
+	tw_llist_iter(*hole, tw_hashtable_bucket, bucket, next, {
+		if (table->comp_fn(bucket->entry.key, key, table->priv)) {
+			return &bucket->entry;
+		}
+	});
+	return _tw_hashtable_bucket_new(table, hole, key, value);
+}
+
 tw_hashtable_entry* tw_hashtable_entry_set(tw_hashtable* table, tw_hashtable_key key, tw_hashtable_value value) {
 	tw_hashtable_bucket** hole = _tw_hashtable_bucket_addr(table, key);
 	tw_llist_iter(*hole, tw_hashtable_bucket, bucket, next, {
-		if (table->comp_fn(bucket->entry.key, key)) {
+		if (table->comp_fn(bucket->entry.key, key, table->priv)) {
 			bucket->entry.value = value;
 			return &bucket->entry;
 		}
@@ -168,7 +178,7 @@ tw_hashtable_entry* tw_hashtable_entry_set(tw_hashtable* table, tw_hashtable_key
 tw_err tw_hashtable_entry_del_get(tw_hashtable* table, tw_hashtable_key key, tw_hashtable_value* value) {
 	tw_hashtable_bucket** hole = _tw_hashtable_bucket_addr(table, key);
 	tw_llist_iter_prev_safe(*hole, tw_hashtable_bucket, bucket, p, next, {
-		if (table->comp_fn(bucket->entry.key, key)) {
+		if (table->comp_fn(bucket->entry.key, key, table->priv)) {
 			_tw_hashtable_it_is_safe(table);
 
 			*value = bucket->entry.value;

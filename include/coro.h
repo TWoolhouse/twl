@@ -24,6 +24,7 @@ typedef struct {
 tw_coro tw_coro_now(void);
 void tw_coro_scheduler_init(tw_coro_scheduler* scheduler);
 void tw_coro_scheduler_fini(tw_coro_scheduler* scheduler);
+size_t tw_coro_scheduler_active(tw_coro_scheduler* scheduler);
 
 void tw_coro_scheduler_loop(tw_coro_scheduler* scheduler);
 void tw_coro_scheduler_loop_once(tw_coro_scheduler* scheduler);

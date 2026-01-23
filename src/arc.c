@@ -3,7 +3,6 @@
 
 /* === API - INTERNAL =========================================================================== */
 
-tw_rc_count _tw_arc_get(const tw_arc* const arc);
 void _tw_arc_set(tw_arc* arc, const tw_rc_count value);
 bool _tw_arc_set_if(tw_arc* arc, tw_rc_count when, const tw_rc_count to);
 tw_rc_count __tw_arc_inc(tw_arc* arc);
@@ -16,7 +15,7 @@ tw_rc_try _tw_arc_try_dec(tw_arc* arc);
 #define _tw_arc_assert(loc, arc, cond, fmt, ...) \
 	tw_assert_at(loc, cond, tw_arc_fmt_spec " " fmt, tw_arc_fmt_args(arc), ##__VA_ARGS__)
 
-#define _tw_rc_try(_err, _count) ((tw_rc_try){ .err = _err, .count = _count })
+#define _tw_rc_try(_err, _count) ((tw_rc_try) { .err = _err, .count = _count })
 
 tw_rc_count _tw_arc_get(const tw_arc* const arc) {
 	return atomic_load(&arc->references);
@@ -85,7 +84,7 @@ tw_rc_try _tw_arc_try_dec(tw_arc* arc) {
 
 tw_arc tw_arc_new(const char* const name) {
 	tw_unused(name);
-	return (tw_arc){
+	return (tw_arc) {
 		.references = 0,
 #ifdef TW_RC_CONF_NAME
 		.name = name,

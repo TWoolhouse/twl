@@ -12,7 +12,7 @@ TW_UT_CASE(dllist, init_empty) {
 	return tw_err_ok;
 }
 
-static void dllist_test_c(void) {
+void dllist_test_c(void) {
 	tw_ut_test tests[] = {
 		dllist_init_empty,
 	};

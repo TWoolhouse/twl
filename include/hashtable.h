@@ -11,8 +11,8 @@ typedef uintptr_t tw_hashtable_key;
 typedef uintptr_t tw_hashtable_hash;
 typedef uintptr_t tw_hashtable_value;
 
-typedef tw_hashtable_hash (*tw_hashtable_fn_hash)(tw_hashtable_key key);
-typedef bool (*tw_hashtable_fn_comp)(tw_hashtable_key a, tw_hashtable_key b);
+typedef tw_hashtable_hash (*tw_hashtable_fn_hash)(tw_hashtable_key key, void* priv);
+typedef bool (*tw_hashtable_fn_comp)(tw_hashtable_key a, tw_hashtable_key b, void* priv);
 
 typedef struct {
 	tw_hashtable_key key;
@@ -81,7 +81,7 @@ tw_hashtable* tw_hashtable_new(tw_hashtable_fn_hash fn_hash, tw_hashtable_fn_com
 							   size_t capacity, void* priv, char* name, const tw_loc loc);
 void tw_hashtable_del(tw_hashtable* table, tw_hashtable_fn_free destructor, const tw_loc loc);
 
-static void* tw_hashtable_priv(tw_hashtable* table) {
+static inline void* tw_hashtable_priv(tw_hashtable* table) {
 	return table->priv;
 }
 
@@ -103,6 +103,7 @@ void tw_hashtable_iter_f(tw_hashtable* table, tw_hashtable_fn_it fn, void* priv)
 	})
 
 tw_hashtable_entry* tw_hashtable_entry_get(tw_hashtable* table, tw_hashtable_key key);
+tw_hashtable_entry* tw_hashtable_entry_get_set(tw_hashtable* table, tw_hashtable_key key, tw_hashtable_value value);
 
 tw_hashtable_entry* tw_hashtable_entry_set(tw_hashtable* table, tw_hashtable_key key, tw_hashtable_value value);
 

@@ -23,14 +23,23 @@ tw_coro __tw_coro_schedule(tw_coro_scheduler* scheduler, tw_coro_fn fn, void* ar
 
 void tw_coro_scheduler_init(tw_coro_scheduler* scheduler) {
 	scheduler->current = 0;
+	const tw_shift capacity = 4;
 	// TODO: Expose allocator
 	// TODO: Error handling
-	tw_book_init(__tw_coro_size(), 4, 1, tw_mm_std, "tw_coro_scheduler::coroutines", tw_location,
+	tw_book_init(__tw_coro_size(), capacity, 1, tw_mm_std, "tw_coro_scheduler::coroutines", tw_location,
 				 &scheduler->coroutines);
-	tw_vec_init(tw_bit_shift(4), sizeof(tw_coro_id), tw_mm_std, "tw_coro_scheduler::active", tw_location,
+	tw_vec_init(tw_bit_shift(capacity), sizeof(tw_coro_id), tw_mm_std, "tw_coro_scheduler::active", tw_location,
 				&scheduler->active);
 	*tw_cast(tw_coro_id*, tw_vec_push(&scheduler->active)) = tw_book_push(&scheduler->coroutines);
 	___tw_coro_scheduler_global = scheduler;
+}
+
+tw_coro tw_coro_now(void) {
+	tw_coro_scheduler* scheduler = __tw_coro_scheduler_global();
+	tw_assert(scheduler != NULL, "No scheduler");
+	return (tw_coro) {
+		.id = *(tw_coro_id*) tw_vec_at(&scheduler->active, scheduler->current),
+	};
 }
 
 size_t tw_coro_scheduler_active(tw_coro_scheduler* scheduler) {

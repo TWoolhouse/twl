@@ -13,15 +13,15 @@ static inline tw_thread_err __tw_thread_thrd_as_err(int err) tw_fatr_nodsicard {
 	}
 }
 
-inline bool tw_thread_eq(tw_thread a, tw_thread b) tw_fatr_nodsicard {
+bool tw_thread_eq(tw_thread a, tw_thread b) tw_fatr_nodsicard {
 	return thrd_equal(a.thread, b.thread);
 }
 
-inline tw_thread tw_thread_current(void) {
+tw_thread tw_thread_current(void) {
 	return (tw_thread) { .thread = thrd_current() };
 }
 
-inline void tw_thread_yield(void) {
+void tw_thread_yield(void) {
 	thrd_yield();
 }
 

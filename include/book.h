@@ -7,7 +7,7 @@
 #include "mm.h"
 #include "bit.h"
 
-const size_t tw_book_idx_bad = tw_cast(size_t, -1);
+static const size_t tw_book_idx_bad = tw_cast(size_t, -1);
 
 typedef struct {
 	tw_mm_allocator allocator;
@@ -20,9 +20,13 @@ typedef struct {
 	tw_vec pages;
 	// The next available index in the book
 	size_t head;
+#ifdef TW_BOOK_CONF_EMBED_FREELIST
+#error "Not Implemented"
+#else /* TW_BOOK_CONF_EMBED_FREELIST */
 	// `size_t`
 	// The list of available indices in the book
 	tw_vec freelist;
+#endif /* TW_BOOK_CONF_EMBED_FREELIST */
 } tw_book;
 
 tw_err tw_book_init(size_t stride, tw_shift capacity, size_t pages, tw_mm_allocator allocator, char* name,

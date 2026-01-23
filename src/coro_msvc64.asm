@@ -13,7 +13,7 @@ tw_coro_yield PROC PUBLIC
 	; rax now has the address of the current coroutine's register set.
 	call __tw_coro_reg_save
 	call __tw_coro_scheduler_pick_reg
-	; rax now has the address of the nexts coroutine's register set.
+	; rax now has the address of the next coroutine's register set.
 	call __tw_coro_reg_load
 	ret
 tw_coro_yield ENDP

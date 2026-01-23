@@ -63,8 +63,8 @@ struct tw_angel_query {
 
 /* === fwd decls ============================================================ */
 
-tw_hashtable_hash _tw_angel_types_fn_hash(tw_hashtable_key k);
-bool _tw_angel_types_fn_comp(tw_hashtable_key a, tw_hashtable_key b);
+tw_hashtable_hash _tw_angel_types_fn_hash(tw_hashtable_key k, void* priv);
+bool _tw_angel_types_fn_comp(tw_hashtable_key a, tw_hashtable_key b, void* priv);
 
 void _tw_angel_archetype_fn_free(tw_hashtable* table, tw_hashtable_entry* entry, const tw_loc loc);
 void _tw_angel_query_fn_free(tw_hashtable* table, tw_hashtable_entry* entry, const tw_loc loc);
@@ -315,7 +315,8 @@ static void tw_angel_archetype_entity_remove(tw_angel_archetype* from, tw_angel_
 	entity->idx = tw_vec_idx(&to->elements, elm_to);
 }
 
-tw_hashtable_hash _tw_angel_types_fn_hash(tw_hashtable_key k) {
+tw_hashtable_hash _tw_angel_types_fn_hash(tw_hashtable_key k, void* priv) {
+	tw_unused(priv);
 	tw_angel_types_key* key = (void*) k;
 	tw_hashtable_hash hash = 0;
 	for (size_t i = 0; i < key->count; i++) {
@@ -324,7 +325,8 @@ tw_hashtable_hash _tw_angel_types_fn_hash(tw_hashtable_key k) {
 	return hash;
 }
 
-bool _tw_angel_types_fn_comp(tw_hashtable_key a, tw_hashtable_key b) {
+bool _tw_angel_types_fn_comp(tw_hashtable_key a, tw_hashtable_key b, void* priv) {
+	tw_unused(priv);
 	tw_angel_types_key* key_a = (void*) a;
 	tw_angel_types_key* key_b = (void*) b;
 	if (key_a->count != key_b->count) {

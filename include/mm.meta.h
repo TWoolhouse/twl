@@ -14,14 +14,14 @@
 #define _tw_mm_meta_opaque_into_type(allocator, type, member, mark) \
 	((type*) __tw_mm_meta_opaque_into_type(allocator, tw_offset_of(type, member), mark, tw_location))
 
-static tw_mm_allocator __tw_mm_meta_opaque_from_type(tw_mm_allocator allocator, const char* const mark) {
+static inline tw_mm_allocator __tw_mm_meta_opaque_from_type(tw_mm_allocator allocator, const char* const mark) {
 #ifdef TW_MM_CONF_ASSERT_DOWNCAST
 	allocator->meta.magic = mark;
 #endif /* TW_MM_CONF_ASSERT_DOWNCAST */
 	return allocator;
 }
-static void* __tw_mm_meta_opaque_into_type(tw_mm_allocator allocator, size_t offset, const char* const mark,
-										   const tw_loc loc) {
+static inline void* __tw_mm_meta_opaque_into_type(tw_mm_allocator allocator, size_t offset, const char* const mark,
+												  const tw_loc loc) {
 #ifdef TW_MM_CONF_ASSERT_DOWNCAST
 	_tw_mm_meta_assert(loc, allocator, allocator->meta.magic == mark, "Allocator is incorrect type! '%s' != '%s'", mark,
 					   allocator->meta.magic);
@@ -44,12 +44,12 @@ static void _tw_mm_meta_memset(void* ptr, size_t size, tw_mm_flag flags) {
 	}
 }
 
-static void _tw_mm_meta_bookend_inc(tw_mm_allocator allocator, const tw_loc loc) {
+static inline void _tw_mm_meta_bookend_inc(tw_mm_allocator allocator, const tw_loc loc) {
 #ifdef TW_MM_CONF_BOOKEND
 	_tw_arc_inc(&allocator->meta.allocations, loc);
 #endif /* TW_MM_CONF_BOOKEND */
 }
-static void _tw_mm_meta_bookend_dec(tw_mm_allocator allocator, const tw_loc loc) {
+static inline void _tw_mm_meta_bookend_dec(tw_mm_allocator allocator, const tw_loc loc) {
 #ifdef TW_MM_CONF_BOOKEND
 	tw_rc_try try = tw_arc_try_dec(&allocator->meta.allocations);
 	_tw_mm_meta_assert(loc, allocator, try.err != tw_rc_err_underflow, "double free detected!");

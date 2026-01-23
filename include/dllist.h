@@ -27,38 +27,38 @@ tw_static_assert(tw_offset_of(tw_dllist_node, prev) == tw_offset_of(tw_idllist_n
 #define tw_dllist_fmt_spec tw_idllist_fmt_spec
 #define tw_dllist_fmt_args(node) tw_idllist_fmt_args(tw_dllist_as_idllist(node))
 
-static void tw_dllist_init(tw_dllist* head) {
+static inline void tw_dllist_init(tw_dllist* head) {
 	tw_idllist_init(tw_dllist_as_idllist(head));
 }
 
-static bool tw_dllist_is_empty(tw_dllist* head) {
+static inline bool tw_dllist_is_empty(tw_dllist* head) {
 	return tw_dllist_as_node(head)->next == tw_dllist_as_node(head);
 }
 
-static void tw_dllist_add_before(tw_dllist_node* list, tw_dllist_node* node) {
+static inline void tw_dllist_add_before(tw_dllist_node* list, tw_dllist_node* node) {
 	tw_idllist_add_before(tw_dllist_as_idllist(list), tw_dllist_as_idllist(node));
 }
 
-static void tw_dllist_add_after(tw_dllist_node* list, tw_dllist_node* node) {
+static inline void tw_dllist_add_after(tw_dllist_node* list, tw_dllist_node* node) {
 	tw_idllist_add_after(tw_dllist_as_idllist(list), tw_dllist_as_idllist(node));
 }
 
-static void tw_dllist_add_head(tw_dllist* head, tw_dllist_node* node) {
+static inline void tw_dllist_add_head(tw_dllist* head, tw_dllist_node* node) {
 	tw_dllist_add_before(tw_dllist_as_node(head), node);
 }
-static void tw_dllist_add_tail(tw_dllist* head, tw_dllist_node* node) {
+static inline void tw_dllist_add_tail(tw_dllist* head, tw_dllist_node* node) {
 	tw_dllist_add_after(tw_dllist_as_node(head), node);
 }
 
-static void tw_dllist_pop(tw_dllist_node* node) {
+static inline void tw_dllist_pop(tw_dllist_node* node) {
 	tw_idllist_pop(tw_dllist_as_idllist(node));
 }
 
-static void tw_dllist_join_before(tw_dllist_node* list, tw_dllist_node* other) {
+static inline void tw_dllist_join_before(tw_dllist_node* list, tw_dllist_node* other) {
 	tw_idllist_join_before(tw_dllist_as_idllist(list), tw_dllist_as_idllist(other));
 }
 
-static void tw_dllist_join_after(tw_dllist_node* list, tw_dllist_node* other) {
+static inline void tw_dllist_join_after(tw_dllist_node* list, tw_dllist_node* other) {
 	tw_idllist_join_after(tw_dllist_as_idllist(list), tw_dllist_as_idllist(other));
 }
 
@@ -79,7 +79,7 @@ static void tw_dllist_join_tail(tw_dllist* head, tw_dllist* other) {
 	tw_dllist_join_before(tw_dllist_as_node(head), node);
 }
 
-static void tw_dllist_split(tw_dllist* list, tw_dllist_node* at, tw_dllist* other) {
+static inline void tw_dllist_split(tw_dllist* list, tw_dllist_node* at, tw_dllist* other) {
 	tw_idllist_split(tw_dllist_as_idllist(list), tw_dllist_as_idllist(at));
 	tw_dllist_add_before(at, tw_dllist_as_node(other));
 }
