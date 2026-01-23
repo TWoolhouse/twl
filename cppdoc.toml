@@ -1,0 +1,18 @@
+[project]
+name = "twl"
+version = "0.1.0"
+
+[input]
+glob = "include/**/*.h"
+compiler_arguments = ["-Iinclude", "-std=gnu++20", "-xc++"]
+
+[pages]
+index = "docs/README.md"
+
+[output]
+static_dir = "docs/static"
+path = "bin/docs"
+base_url = ""
+
+[doctests]
+enable = false
